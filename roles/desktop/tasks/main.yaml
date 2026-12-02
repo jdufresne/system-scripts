@@ -16,7 +16,7 @@
     key: /org/gnome/shell/favorite-apps
     value: >-
       ['org.mozilla.firefox.desktop',
-      'org.gnome.Terminal.desktop',
+      'org.gnome.Ptyxis.desktop',
       'emacsclient.desktop',
       'org.gnome.Nautilus.desktop',
       'org.gnome.Rhythmbox3.desktop']
