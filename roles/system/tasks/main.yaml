@@ -43,10 +43,11 @@
   ansible.builtin.unarchive:
     src: "{{ system_awscliv2.dest }}"
     dest: "{{ cache_dir }}/"
-    creates: "{{ cache_dir }}/aws"
+  when: system_awscliv2 is changed
 
 - name: Install AWS CLI version 2
   ansible.builtin.command:
-    cmd: "{{ cache_dir }}/aws/install"
-    creates: /usr/local/bin/aws
+    cmd: "{{ cache_dir }}/aws/install --update"
   become: true
+  changed_when: true
+  when: system_awscliv2 is changed
