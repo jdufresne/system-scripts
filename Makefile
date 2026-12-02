@@ -16,7 +16,7 @@ format: node_modules
 lint:
 	ansible-lint
 
-SHELL_FILES := $(shell find -name \*.sh -print)
+SHELL_FILES := $(shell git ls-files '*.sh')
 SHELL_FILES += \
 	bootstrap \
 	roles/system/files/scripts/install-zoom
