@@ -9,7 +9,6 @@
 - name: Install additional packages
   ansible.builtin.dnf:
     name:
-      - ansible-lint
       - ccache
       - gitk
       - graphviz
