@@ -46,7 +46,7 @@
     target: install
     chdir: "{{ cache_dir }}/chruby-{{ ruby_chruby_version }}"
   become: true
-  when: ruby_chruby_download is changed
+  when: ruby_chruby_download is changed # noqa: no-handler
 
 - name: Download ruby-install
   ansible.builtin.get_url:
@@ -66,7 +66,7 @@
     target: install
     chdir: "{{ cache_dir }}/ruby-install-{{ ruby_install_version }}"
   become: true
-  when: ruby_install_download is changed
+  when: ruby_install_download is changed # noqa: no-handler
 
 - name: Install Ruby versions
   ansible.builtin.command:

@@ -20,7 +20,7 @@
   environment:
     PROFILE: "{{ ansible_facts['env']['HOME'] }}/.bashrc.d/nvm.sh"
   changed_when: true
-  when: node_nvm_download is changed
+  when: node_nvm_download is changed # noqa: no-handler
 
 - name: Install Node.js versions
   ansible.builtin.shell:
