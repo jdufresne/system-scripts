@@ -1,8 +1,8 @@
 #!/bin/bash
 
 autoload_nvmrc() {
-    if [ "${PWD}" != "${_NVM_LAST_DIR}" ]; then
-        if [ -f .nvmrc ]; then
+    if [[ "${PWD}" != "${_NVM_LAST_DIR}" ]]; then
+        if [[ -f .nvmrc ]]; then
             nvm use --silent
         fi
         export _NVM_LAST_DIR="${PWD}"

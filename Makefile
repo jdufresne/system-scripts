@@ -18,7 +18,8 @@ lint:
 
 SHELL_FILES := $(shell find -name \*.sh -print)
 SHELL_FILES += \
-	bootstrap
+	bootstrap \
+	roles/system/files/scripts/install-zoom
 
 .PHONY: shellcheck
 shellcheck:
