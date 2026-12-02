@@ -6,9 +6,14 @@ dependencies = []
 
 [dependency-groups]
 lint = [
-    "ansible==15.1.0",
-    "ansible-lint==26.11.1",
+  "ansible==15.1.0",
+  "ansible-lint==26.11.1",
+  "pyproject-fmt==2.31.4",
 ]
 
 [tool.uv]
 package = false
+
+[tool.pyproject-fmt]
+keep_full_version = true
+generate_python_version_classifiers = false
