@@ -19,6 +19,12 @@
       - sqlite-devel
   become: true
 
+- name: Remove command-not-found handler
+  ansible.builtin.dnf:
+    name: PackageKit-command-not-found
+    state: absent
+  become: true
+
 - name: Install scripts
   ansible.builtin.copy:
     src: scripts/
