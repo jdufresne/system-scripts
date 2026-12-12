@@ -36,6 +36,8 @@
       value: "'none'"
     - key: /org/gnome/desktop/interface/clock-format
       value: "'12h'"
+    - key: /org/gnome/desktop/interface/clock-show-seconds
+      value: "false"
     - key: /org/gnome/desktop/peripherals/touchpad/click-method
       value: "'areas'"
     - key: /org/gnome/mutter/workspaces-only-on-primary
