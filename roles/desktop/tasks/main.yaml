@@ -20,7 +20,8 @@
       'org.gnome.Ptyxis.desktop',
       'emacsclient.desktop',
       'org.gnome.Nautilus.desktop',
-      'org.gnome.Rhythmbox3.desktop']
+      'org.gnome.Rhythmbox3.desktop',
+      'gimp.desktop']
 
 - name: Tweak GNOME configuration
   community.general.dconf:
