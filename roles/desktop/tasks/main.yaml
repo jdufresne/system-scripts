@@ -5,6 +5,7 @@
       - dconf-editor
       - deluge-gtk
       - gimp
+      - ptyxis
       - python3-psutil # For dconf
   become: true
 
