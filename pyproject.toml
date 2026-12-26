@@ -8,7 +8,7 @@ dependencies = []
 lint = [
   "ansible==15.1.0",
   "ansible-lint==26.11.1",
-  "pyproject-fmt==2.31.4",
+  "pyproject-fmt==2.31.6",
 ]
 
 [tool.uv]
