@@ -19,6 +19,7 @@
   ansible.builtin.dnf:
     name:
       - dnf-automatic
+      - dnf5-plugins
   become: true
 
 - name: Install dnf-automatic configuration
@@ -48,4 +49,10 @@
   ansible.builtin.dnf:
     name:
       - claude-code
+  become: true
+
+- name: Add GitHub CLI repository
+  ansible.builtin.command:
+    cmd: dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
+    creates: /etc/yum.repos.d/gh-cli.repo
   become: true
