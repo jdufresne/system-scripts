@@ -3,9 +3,6 @@
   community.general.timezone:
     name: America/Vancouver
 
-- name: Configure SSH
-  ansible.builtin.import_tasks: ssh.yaml
-
 - name: Install additional packages
   ansible.builtin.dnf:
     name:
