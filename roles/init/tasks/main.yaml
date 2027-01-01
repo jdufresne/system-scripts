@@ -11,6 +11,7 @@
 - name: Install Ansible Dependencies
   ansible.builtin.dnf:
     name:
+      - python3-dnf
       - python3-jmespath
       - python3-pip
   become: true

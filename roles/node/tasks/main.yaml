@@ -1,34 +1,14 @@
 ---
-- name: Download nvm
-  ansible.builtin.get_url:
-    url: "https://raw.githubusercontent.com/nvm-sh/nvm/{{ node_nvm_version }}/install.sh"
-    dest: "{{ cache_dir }}/nvm-{{ node_nvm_version }}.sh"
-    mode: "0600"
-  register: node_nvm_download
-
-- name: Create ~/.bashrc.d/nvm.sh
-  ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.bashrc.d/nvm.sh"
-    state: touch
+- name: Configure mise Node.js versions
+  ansible.builtin.template:
+    src: node.toml
+    dest: ~/.config/mise/conf.d/node.toml
     mode: "0664"
 
-- name: Install nvm
-  ansible.builtin.command:
-    argv:
-      - sh
-      - "{{ node_nvm_download.dest }}"
-  environment:
-    PROFILE: "{{ ansible_facts['env']['HOME'] }}/.bashrc.d/nvm.sh"
-  changed_when: true
-  when: node_nvm_download is changed # noqa: no-handler
-
 - name: Install Node.js versions
-  ansible.builtin.shell:
-    cmd: |
-      export NVM_DIR=${HOME}/.nvm
-      . ${NVM_DIR}/nvm.sh
-      nvm install {{ item }}
-    creates: "{{ ansible_facts['env']['HOME'] }}/.nvm/versions/node/{{ item }}"
+  ansible.builtin.command:
+    cmd: "mise install --quiet node@{{ item }}"
+    creates: "~/.local/share/mise/installs/node/{{ item }}"
   loop: "{{ node_versions }}"
 
 - name: Configure npm
@@ -37,8 +17,5 @@
     dest: ~/.npmrc
     mode: "0600"
 
-- name: Copy bashrc script
-  ansible.builtin.copy:
-    src: nvm-auto.sh
-    dest: ~/.bashrc.d/
-    mode: "0664"
+- name: Remove nvm
+  ansible.builtin.import_tasks: cleanup_nvm.yaml

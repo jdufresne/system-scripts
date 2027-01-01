@@ -1,0 +1,23 @@
+---
+- name: Enable mise COPR repository
+  community.general.copr:
+    name: jdxcode/mise
+  become: true
+
+- name: Install mise
+  ansible.builtin.dnf:
+    name:
+      - mise
+  become: true
+
+- name: Create mise conf.d directory
+  ansible.builtin.file:
+    path: ~/.config/mise/conf.d
+    state: directory
+    mode: "0775"
+
+- name: Copy bashrc script
+  ansible.builtin.copy:
+    src: mise.sh
+    dest: ~/.bashrc.d/
+    mode: "0664"

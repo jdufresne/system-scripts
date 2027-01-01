@@ -12,6 +12,7 @@
     - docker
     - dotfiles
     - emacs
+    - mise
     - node
     - postgresql
     - python

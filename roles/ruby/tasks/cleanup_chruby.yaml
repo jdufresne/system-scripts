@@ -1,0 +1,48 @@
+---
+# Temporary: remove chruby and ruby-install after migrating to mise. Delete
+# once applied.
+- name: Find cached chruby and ruby-install sources
+  ansible.builtin.find:
+    paths: "{{ cache_dir }}"
+    patterns:
+      - chruby-*
+      - ruby-install-*
+    file_type: any
+  register: ruby_legacy_cache
+
+- name: Uninstall chruby and ruby-install
+  community.general.make:
+    target: uninstall
+    chdir: "{{ item.path }}"
+  become: true
+  loop: "{{ ruby_legacy_cache.files | selectattr('isdir') }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Remove chruby and ruby-install leftovers
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  become: true
+  loop:
+    - /usr/local/share/chruby
+    - /usr/local/share/ruby-install
+
+- name: Remove chruby files and Rubies
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - ~/.bashrc.d/chruby.sh
+    - ~/.ruby-version
+    - ~/.rubies
+    - ~/.gem/ruby
+    - "{{ cache_dir }}/rubies"
+
+- name: Remove cached chruby and ruby-install sources
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ ruby_legacy_cache.files }}"
+  loop_control:
+    label: "{{ item.path }}"

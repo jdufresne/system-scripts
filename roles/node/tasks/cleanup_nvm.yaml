@@ -1,0 +1,34 @@
+---
+# Temporary: remove nvm after migrating to mise. Delete once applied.
+- name: Remove nvm files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - ~/.bashrc.d/nvm.sh
+    - ~/.bashrc.d/nvm-auto.sh
+    - ~/.nvm
+
+- name: Remove nvm lines from ~/.bashrc
+  ansible.builtin.lineinfile:
+    path: ~/.bashrc
+    regexp: "{{ item }}"
+    state: absent
+  loop:
+    - '^export NVM_DIR="\$HOME/\.nvm"$'
+    - '^\[ -s "\$NVM_DIR/nvm\.sh" \] && \\\. "\$NVM_DIR/nvm\.sh"'
+    - '^\[ -s "\$NVM_DIR/bash_completion" \] && \\\. "\$NVM_DIR/bash_completion"'
+
+- name: Find cached nvm installers
+  ansible.builtin.find:
+    paths: "{{ cache_dir }}"
+    patterns: nvm-*.sh
+  register: node_nvm_cache
+
+- name: Remove cached nvm installers
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ node_nvm_cache.files }}"
+  loop_control:
+    label: "{{ item.path }}"

@@ -4,16 +4,33 @@
     name:
       - ImageMagick
       - ImageMagick-devel
-      - libffi-devel
       - libsass
       - libsass-devel
-      - libyaml-devel
       - potrace
-      - readline-devel
       - ruby
       - ruby-devel
       - rubygem-bundler
       - rubygem-irb
+  become: true
+
+- name: Install Ruby build dependencies
+  ansible.builtin.dnf:
+    name:
+      - autoconf
+      - bzip2
+      - gcc
+      - gdbm-devel
+      - libffi-devel
+      - libyaml-devel
+      - make
+      - ncurses-devel
+      - openssl-devel
+      - patch
+      - perl-File-Compare
+      - perl-FindBin
+      - perl-lib
+      - readline-devel
+      - zlib-devel
   become: true
 
 - name: Create Bundler directory
@@ -28,60 +45,23 @@
     dest: ~/.bundle/config
     mode: "0664"
 
-- name: Download chruby
-  ansible.builtin.get_url:
-    url: "https://github.com/postmodern/chruby/archive/v{{ ruby_chruby_version }}.tar.gz"
-    dest: "{{ cache_dir }}/chruby-{{ ruby_chruby_version }}.tar.gz"
-    mode: "0600"
-  register: ruby_chruby_download
-
-- name: Unpack chruby archive
-  ansible.builtin.unarchive:
-    src: "{{ ruby_chruby_download.dest }}"
-    dest: "{{ cache_dir }}"
-    creates: "{{ cache_dir }}/chruby-{{ ruby_chruby_version }}"
-
-- name: Install chruby
-  community.general.make:
-    target: install
-    chdir: "{{ cache_dir }}/chruby-{{ ruby_chruby_version }}"
-  become: true
-  when: ruby_chruby_download is changed # noqa: no-handler
-
-- name: Download ruby-install
-  ansible.builtin.get_url:
-    url: "https://github.com/postmodern/ruby-install/archive/v{{ ruby_install_version }}.tar.gz"
-    dest: "{{ cache_dir }}/ruby-install-{{ ruby_install_version }}.tar.gz"
-    mode: "0600"
-  register: ruby_install_download
-
-- name: Unpack ruby-install archive
-  ansible.builtin.unarchive:
-    src: "{{ ruby_install_download.dest }}"
-    dest: "{{ cache_dir }}"
-    creates: "{{ cache_dir }}/ruby-install-{{ ruby_install_version }}"
-
-- name: Install ruby-install
-  community.general.make:
-    target: install
-    chdir: "{{ cache_dir }}/ruby-install-{{ ruby_install_version }}"
-  become: true
-  when: ruby_install_download is changed # noqa: no-handler
+- name: Configure mise Ruby versions
+  ansible.builtin.template:
+    src: ruby.toml
+    dest: ~/.config/mise/conf.d/ruby.toml
+    mode: "0664"
 
 - name: Install Ruby versions
   ansible.builtin.command:
-    cmd: "ruby-install --no-install-deps --src-dir {{ cache_dir }}/rubies ruby {{ item }}"
-    creates: "~/.rubies/ruby-{{ item }}"
+    cmd: "mise install --quiet ruby@{{ item }}"
+    creates: "~/.local/share/mise/installs/ruby/{{ item }}"
   loop: "{{ ruby_versions }}"
 
 - name: Copy bashrc script
   ansible.builtin.copy:
-    src: chruby.sh
+    src: ruby.sh
     dest: ~/.bashrc.d/
     mode: "0664"
 
-- name: Copy ruby-version
-  ansible.builtin.template:
-    src: ruby-version
-    dest: ~/.ruby-version
-    mode: "0664"
+- name: Remove chruby and ruby-install
+  ansible.builtin.import_tasks: cleanup_chruby.yaml
