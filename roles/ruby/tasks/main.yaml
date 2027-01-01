@@ -50,6 +50,7 @@
     src: ruby.toml
     dest: ~/.config/mise/conf.d/ruby.toml
     mode: "0664"
+  notify: Prune mise tools
 
 - name: Install Ruby versions
   ansible.builtin.command:

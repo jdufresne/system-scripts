@@ -1,0 +1,9 @@
+---
+- name: Prune mise tools
+  ansible.builtin.command:
+    argv:
+      - mise
+      - prune
+      - --yes
+      - --tools
+  changed_when: true

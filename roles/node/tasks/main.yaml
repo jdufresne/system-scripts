@@ -4,6 +4,7 @@
     src: node.toml
     dest: ~/.config/mise/conf.d/node.toml
     mode: "0664"
+  notify: Prune mise tools
 
 - name: Install Node.js versions
   ansible.builtin.command:
