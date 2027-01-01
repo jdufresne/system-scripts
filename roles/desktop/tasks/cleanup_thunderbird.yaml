@@ -1,8 +1,0 @@
----
-# Temporary: remove Thunderbird, no longer installed since d773e02. Delete
-# once applied.
-- name: Uninstall Thunderbird
-  ansible.builtin.dnf:
-    name: thunderbird
-    state: absent
-  become: true

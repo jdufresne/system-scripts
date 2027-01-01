@@ -47,6 +47,3 @@
 
 - name: Remove geckodriver
   ansible.builtin.import_tasks: cleanup_geckodriver.yaml
-
-- name: Remove Thunderbird
-  ansible.builtin.import_tasks: cleanup_thunderbird.yaml
