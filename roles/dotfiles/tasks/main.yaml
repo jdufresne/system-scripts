@@ -35,3 +35,6 @@
   loop:
     - ripgrep.sh
     - scripts.sh
+
+- name: Remove git-worktree-wrapper.sh
+  ansible.builtin.import_tasks: cleanup_git_worktree_wrapper.yaml

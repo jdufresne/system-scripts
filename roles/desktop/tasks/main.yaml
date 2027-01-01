@@ -44,3 +44,9 @@
       value: "false"
     - key: /org/gnome/settings-daemon/plugins/color/night-light-enabled
       value: "true"
+
+- name: Remove geckodriver
+  ansible.builtin.import_tasks: cleanup_geckodriver.yaml
+
+- name: Remove Thunderbird
+  ansible.builtin.import_tasks: cleanup_thunderbird.yaml

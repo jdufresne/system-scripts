@@ -1,0 +1,21 @@
+---
+# Temporary: remove geckodriver, no longer installed since 030676d. Delete
+# once applied.
+- name: Remove geckodriver
+  ansible.builtin.file:
+    path: ~/.local/bin/geckodriver
+    state: absent
+
+- name: Find cached geckodriver archives
+  ansible.builtin.find:
+    paths: "{{ cache_dir }}"
+    patterns: geckodriver-*.tar.gz
+  register: desktop_geckodriver_cache
+
+- name: Remove cached geckodriver archives
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ desktop_geckodriver_cache.files }}"
+  loop_control:
+    label: "{{ item.path }}"

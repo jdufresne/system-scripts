@@ -1,0 +1,7 @@
+---
+# Temporary: remove git-worktree-wrapper.sh, no longer installed since
+# 6e7ddfe. Delete once applied.
+- name: Remove git-worktree-wrapper.sh
+  ansible.builtin.file:
+    path: ~/.bashrc.d/git-worktree-wrapper.sh
+    state: absent

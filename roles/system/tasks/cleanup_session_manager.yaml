@@ -1,0 +1,13 @@
+---
+# Temporary: remove the AWS Session Manager plugin, no longer installed since
+# 06bf890. Delete once applied.
+- name: Uninstall AWS Session Manager plugin
+  ansible.builtin.dnf:
+    name: session-manager-plugin
+    state: absent
+  become: true
+
+- name: Remove cached AWS Session Manager plugin
+  ansible.builtin.file:
+    path: "{{ cache_dir }}/session-manager-plugin.rpm"
+    state: absent

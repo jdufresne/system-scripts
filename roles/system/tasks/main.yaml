@@ -53,3 +53,9 @@
   become: true
   changed_when: true
   when: system_awscliv2 is changed # noqa: no-handler
+
+- name: Remove AWS Session Manager plugin
+  ansible.builtin.import_tasks: cleanup_session_manager.yaml
+
+- name: Remove stale packages
+  ansible.builtin.import_tasks: cleanup_packages.yaml
