@@ -56,6 +56,3 @@
 
 - name: Remove AWS Session Manager plugin
   ansible.builtin.import_tasks: cleanup_session_manager.yaml
-
-- name: Remove stale packages
-  ansible.builtin.import_tasks: cleanup_packages.yaml
