@@ -1,76 +1,46 @@
 #!/usr/bin/env python3
 
 import argparse
-import functools
+import itertools
+import json
 import os
 import pathlib
 import shutil
-import sys
-import urllib
-
-import requests
+import subprocess
 
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--token", required=True)
     parser.add_argument("--delete", action="store_true")
     parser.add_argument("path", type=pathlib.Path)
     return parser.parse_args()
 
 
-class GitHub:
-    BASE = "https://api.github.com"
+def gh_api(path, *args):
+    cmd = ["gh", "api", path, *args]
+    result = subprocess.run(cmd, check=True, stdout=subprocess.PIPE, text=True)
+    return json.loads(result.stdout)
 
-    def __init__(self, token):
-        self.token = token
 
-    def request(self, path, *, method="get", **kwargs):
-        url = urllib.parse.urljoin(self.BASE, path)
-        headers = {
-            "Accept": "application/vnd.github.v3+json",
-            "Authorization": f"token {self.token}",
-        }
-        method = getattr(requests, method)
-        response = method(url, headers=headers, **kwargs)
-        try:
-            response.raise_for_status()
-        except requests.exceptions.HTTPError:
-            print(response.text, file=sys.stderr)
-            raise
-        return response.json()
-
-    def paginate(self, path, *, params):
-        page = 0
-        while True:
-            page += 1
-            page_params = [*params, ("page", page)]
-            response = self.get(path, params=page_params)
-            if not response:
-                break
-
-            yield response
-
-    def __getattr__(self, name):
-        return functools.partial(self.request, method=name)
+def owned_repos():
+    pages = gh_api("/user/repos?type=owner", "--paginate", "--slurp")
+    for repo in itertools.chain.from_iterable(pages):
+        full_name = repo["full_name"]
+        yield gh_api(f"/repos/{full_name}")
 
 
 def main():
     args = parse_args()
 
-    github = GitHub(args.token)
-
     all_repos = {}
 
-    for repos in github.paginate("/user/repos", params=[("type", "owner")]):
-        for repo_info in repos:
-            repo_info = github.get(repo_info["url"])
-            if repo_info["fork"]:
-                full_name = repo_info["parent"]["full_name"]
-            else:
-                full_name = repo_info["full_name"]
-            owner, name = full_name.split("/")
-            all_repos.setdefault(owner, []).append(name)
+    for repo_info in owned_repos():
+        if repo_info["fork"]:
+            full_name = repo_info["parent"]["full_name"]
+        else:
+            full_name = repo_info["full_name"]
+        owner, name = full_name.split("/")
+        all_repos.setdefault(owner, []).append(name)
 
     unknown = set(os.listdir(args.path)).difference(all_repos)
     for d in sorted(unknown):
